@@ -1321,6 +1321,12 @@ placeholder="nome@esempio.it"
 autocomplete="email"
 >
 
+<!-- Campo-trappola anti-bot: nascosto ai visitatori, lasciato vuoto. -->
+<div aria-hidden="true" style="position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important">
+<label for="website">Lascia vuoto questo campo</label>
+<input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+</div>
+
 <p class="mini" style="margin-top:8px">Inserisci l'email per ricevere la conferma e, se configurato, il promemoria dell'appuntamento.</p>
 
 <button
@@ -2662,6 +2668,9 @@ phone,
 
 p_customer_email:
 $('email').value.trim() || null,
+
+p_website:
+$('website').value.trim(),
 
 p_staff_name:
 staffName,
