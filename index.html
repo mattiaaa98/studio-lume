@@ -2690,6 +2690,10 @@ selectedTime+':00'
 if(error)
 throw error;
 
+if(data?.success === false){
+  throw new Error(data.error || 'Non è stato possibile completare la prenotazione.');
+}
+
 console.log(
 'Prenotazione creata:',
 data
@@ -2923,8 +2927,7 @@ if(!data || data.length===0){
 container.innerHTML = `
 
 <div class="customer-empty">
-Non risultano appuntamenti associati
-a questi dati.
+Non risultano appuntamenti associati a questi dati. Se hai effettuato molti tentativi, attendi 15 minuti e riprova.
 </div>
 
 `;
@@ -3176,8 +3179,7 @@ return;
 if(data !== true){
 
 toast(
-'L’appuntamento non può più essere annullato online. '+
-'È necessario annullarlo almeno 24 ore prima.'
+'Non è stato possibile annullare l’appuntamento. Verifica i dati e che manchino almeno 24 ore; dopo troppi tentativi, riprova tra 15 minuti.'
 );
 
 await loadCustomerAppointments();
