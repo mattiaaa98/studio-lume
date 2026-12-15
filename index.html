@@ -1192,7 +1192,7 @@ Prenota online il tuo appuntamento in pochi secondi. Scegli il servizio, l'orari
 </div>
 
 <div class="hero-card">
-<div class="eyebrow">Oggi</div>
+<div class="eyebrow" id="todayLabel">Oggi</div>
 <strong id="salonTodayHours">Orari del salone</strong>
 <div class="mini" id="salonTodayStatus">Consulta gli orari qui sotto</div>
 </div>
@@ -1727,12 +1727,16 @@ async function loadSalonBranding(salonId = PUBLIC_SALON_ID){
     if(brandName) brandName.textContent = displayName;
     const slogan = typeof data?.slogan === 'string' ? data.slogan.trim() : '';
     if(brandSub){ brandSub.textContent = slogan; brandSub.style.display = slogan ? 'inline' : 'none'; }
+    const heroEyebrow = document.getElementById('heroEyebrow');
+    const todayLabel = document.getElementById('todayLabel');
     const heroTitle = document.getElementById('heroTitle');
     const heroDescription = document.getElementById('heroDescription');
     const aboutSection = document.getElementById('aboutSection');
     const aboutText = document.getElementById('aboutText');
     const heroCover = document.getElementById('heroCover');
     const heroCoverImg = document.getElementById('heroCoverImg');
+    if(heroEyebrow) heroEyebrow.textContent = data?.hero_eyebrow?.trim() || 'Prenotazioni online';
+    if(todayLabel) todayLabel.textContent = data?.today_label?.trim() || 'Oggi';
     if(heroTitle) heroTitle.textContent = data?.hero_title?.trim() || 'Il tuo momento, senza attese.';
     if(heroDescription) heroDescription.textContent = data?.hero_description?.trim() || 'Prenota online il tuo appuntamento in pochi secondi. Scegli il servizio, l’orario e lascia il resto a noi.';
     const aboutContent = typeof data?.about_text === 'string' ? data.about_text.trim() : '';
@@ -4422,7 +4426,7 @@ if(view==='branding'){
     </div>` : '';
 
   const {data: salon, error} = await supabaseClient.from('salons')
-    .select('id,name,phone,email,address,instagram_url,facebook_url,tiktok_url,website_url,logo_url,primary_color,accent_color,background_mode,background_color,background_color_2,background_image_url,background_parallax_enabled,background_parallax_strength,slogan,hero_title,hero_description,cover_image_url,about_text,show_staff_section,show_hours_section,show_social_section')
+    .select('id,name,phone,email,address,instagram_url,facebook_url,tiktok_url,website_url,logo_url,primary_color,accent_color,background_mode,background_color,background_color_2,background_image_url,background_parallax_enabled,background_parallax_strength,slogan,hero_eyebrow,today_label,hero_title,hero_description,cover_image_url,about_text,show_staff_section,show_hours_section,show_social_section')
     .eq('id',salonId).single();
   if(error || !salon){
     console.error('Errore caricamento personalizzazione:',error);
@@ -4443,6 +4447,10 @@ if(view==='branding'){
           <input id="brandNameInput" maxlength="120" value="${escapeHtml(salon.name||'')}">
           <label for="brandSloganInput">Slogan sotto al nome (facoltativo)</label>
           <input id="brandSloganInput" maxlength="80" value="${escapeHtml(salon.slogan||'')}" placeholder="Es. Il tuo stile, la nostra passione">
+          <label for="brandHeroEyebrowInput">Scritta piccola sopra il titolo</label>
+          <input id="brandHeroEyebrowInput" maxlength="80" value="${escapeHtml(salon.hero_eyebrow||'Prenotazioni online')}" placeholder="Prenotazioni online">
+          <label for="brandTodayLabelInput">Scritta sopra gli orari di oggi</label>
+          <input id="brandTodayLabelInput" maxlength="40" value="${escapeHtml(salon.today_label||'Oggi')}" placeholder="Oggi">
           <label for="brandHeroTitleInput">Titolo principale</label>
           <input id="brandHeroTitleInput" maxlength="100" value="${escapeHtml(salon.hero_title||'')}" placeholder="Il tuo momento, senza attese.">
           <label for="brandHeroDescriptionInput">Descrizione del sito</label>
@@ -4596,6 +4604,8 @@ if(view==='branding'){
         background_parallax_enabled:$('brandParallaxEnabled').checked,
         background_parallax_strength:Number($('brandParallaxStrength').value),
         slogan:$('brandSloganInput').value.trim()||null,
+        hero_eyebrow:$('brandHeroEyebrowInput').value.trim()||null,
+        today_label:$('brandTodayLabelInput').value.trim()||null,
         hero_title:$('brandHeroTitleInput').value.trim()||null,
         hero_description:$('brandHeroDescriptionInput').value.trim()||null,
         about_text:$('brandAboutInput').value.trim()||null,
